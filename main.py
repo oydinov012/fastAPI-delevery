@@ -5,7 +5,13 @@ import orders_routers
 import product_routers
 from schemas import Settings
 from async_fastapi_jwt_auth import AuthJWT
-import run
+
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+
+
 
 @AuthJWT.load_config # type: ignore
 def get_config():
@@ -34,7 +40,8 @@ async def salom():
 if __name__ == "__main__":
     uvicorn.run(
         "main:app",
-        port=run.PORT,
-        host=run.HOST,
-        reload=run.RELOAD
+        port=int(os.getenv('PORT',8000)),
+        host=os.getenv('HOST','127.0.0.1')
+,
+        reload=os.getenv("RELOAD",'False').lower()=='true'
     )

@@ -1,14 +1,10 @@
-from curses.ascii import HT
 import datetime
-from doctest import REPORT_CDIFF
-from re import S
-import re
 
 from fastapi import APIRouter, Depends , status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import HTTPException
 from models import User
-from sqlalchemy import or_, true
+from sqlalchemy import or_
 from schemas import Login, SignUp
 from database import Sessionlocal
 from async_fastapi_jwt_auth import AuthJWT

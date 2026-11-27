@@ -1,4 +1,4 @@
-from sqlalchemy import Column ,Text , ForeignKey , Integer , Boolean , String
+from sqlalchemy import Column ,Text , ForeignKey , Integer , Boolean , String ,DateTime
 from database import Base
 from sqlalchemy.orm import relationship
 from sqlalchemy_utils.types import ChoiceType

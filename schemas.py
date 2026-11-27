@@ -1,15 +1,9 @@
-import json
-from pickle import NONE
-from re import I
-from tkinter import N, NO
-from token import OP
+
 
 from pydantic import BaseModel, ConfigDict
 from typing import Optional
 import os
 from dotenv import load_dotenv
-
-from database import Base
 load_dotenv()
 
 class SignUp(BaseModel):
